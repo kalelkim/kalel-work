@@ -13,11 +13,67 @@
 ## 포함 내용
 
 - `AGENTS.md`: Codex 계열 Agent용 범용 작업 규칙
+- `CLAUDE.md`: Claude Code 계열 Agent용 범용 작업 규칙
 - `GEMINI.md`: Gemini CLI 계열 Agent용 범용 작업 규칙
+- `claude-commands/`: Claude Code에서 재사용할 수 있는 slash command 템플릿
 - `gemini-commands/`: Gemini에서 재사용할 수 있는 슬래시 커맨드 템플릿
 - `agent_workflow_diagram.svg`: Agent 작업 흐름 개요
 - `document_roles.svg`: 각 문서의 역할과 관계
 - `workflow_with_docs.svg`: 문서 중심 작업 흐름 보조 다이어그램
+
+## 파일 구조
+이 저장소 안의 실제 파일 배치와, 각 Agent 환경에서 배치할 대상 경로는 아래와 같습니다.
+
+```text
+kalel-work/
+├── AGENTS.md
+├── CLAUDE.md
+├── GEMINI.md
+├── README.md
+├── claude-commands/
+│   ├── bootstrap.md
+│   ├── catchup.md
+│   ├── checkpoint.md
+│   ├── implement.md
+│   ├── phase-status.md
+│   └── review.md
+├── gemini-commands/
+│   ├── bootstrap.toml
+│   ├── catchup.toml
+│   ├── checkpoint.toml
+│   ├── implement.toml
+│   ├── phase-status.toml
+│   └── review.toml
+└── img/
+    ├── agent_workflow_diagram.svg
+    ├── document_roles.svg
+    └── workflow_with_docs.svg
+```
+
+배치 대상 경로 예시는 다음과 같습니다.
+
+```text
+Codex:
+  ~/.codex/AGENTS.md
+
+Claude Code:
+  ~/.claude/CLAUDE.md
+  ~/.claude/commands/bootstrap.md
+  ~/.claude/commands/catchup.md
+  ~/.claude/commands/checkpoint.md
+  ~/.claude/commands/implement.md
+  ~/.claude/commands/phase-status.md
+  ~/.claude/commands/review.md
+
+Gemini CLI:
+  ~/.gemini/GEMINI.md
+  ~/.gemini/commands/bootstrap.toml
+  ~/.gemini/commands/catchup.toml
+  ~/.gemini/commands/checkpoint.toml
+  ~/.gemini/commands/implement.toml
+  ~/.gemini/commands/phase-status.toml
+  ~/.gemini/commands/review.toml
+```
 
 ## Agent Workflow
 
@@ -36,11 +92,24 @@
 
 문서들은 각각 역할이 다릅니다.
 
-- `AGENTS.md` / `GEMINI.md`: Agent 행동 규칙과 금지사항
+- `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`: Agent 행동 규칙과 금지사항
 - `SPEC.md` / `ARCHITECTURE.md`: 기술적 기준과 설계 의도
 - `IMPLEMENTATION_PLAN.md`: 단계별 실행 계획과 진행률
 - `TODO.md` / `TASKS.md`: 현재 해야 할 작업 목록
 - `docs/session-notes/`: 세션 종료 시점의 인계 기록
+
+## Claude Code Commands
+
+`claude-commands/`에는 Claude Code에서 반복 작업을 줄이기 위한 slash command 템플릿이 들어 있습니다.
+
+- `bootstrap.md`: 새 프로젝트 분석 후 기본 문서 초안 생성
+- `catchup.md`: 이전 세션 노트와 Git 상태를 바탕으로 작업 맥락 복원
+- `checkpoint.md`: 현재 세션 내용을 `docs/session-notes/`에 저장
+- `implement.md`: 다음 미완료 태스크 선정, 계획 제시, 구현 흐름 진행
+- `phase-status.md`: 구현 계획 진행률과 우선순위 태스크 리포트
+- `review.md`: `git diff` 기준 컨벤션, 품질, 보안, 테스트 점검
+
+이 템플릿들은 Claude Code가 세션 시작, 구현, 리뷰, 종료를 일정한 절차로 수행하게 만드는 운영 프롬프트 역할을 합니다.
 
 ## 권장 작업 지시 방식
 
@@ -75,9 +144,9 @@
 
 ## 이 폴더를 쓰는 방법
 
-1. 프로젝트 루트에 맞는 `AGENTS.md` 또는 `GEMINI.md`를 복사해 기본 규칙으로 사용합니다.
+1. 프로젝트 루트에 맞는 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` 중 필요한 파일을 복사해 기본 규칙으로 사용합니다.
 2. 프로젝트 특화 규칙은 해당 프로젝트 루트 문서에서 추가합니다.
-3. 필요하면 `gemini-commands/`의 템플릿을 사용자 환경에 배치해 슬래시 커맨드로 재사용합니다.
+3. 필요하면 `claude-commands/`, `gemini-commands/` 템플릿을 각 사용자 환경의 commands 디렉터리에 배치해 재사용합니다.
 4. 프로젝트마다 `SPEC.md`, `IMPLEMENTATION_PLAN.md`, `TODO.md`, `docs/session-notes/` 구조를 함께 두는 것을 권장합니다.
 
 ## 적합한 사용처
