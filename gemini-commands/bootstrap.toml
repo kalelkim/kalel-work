@@ -1,0 +1,17 @@
+description = "현재 프로젝트 분석 후 GEMINI.md, SPEC.md, IMPLEMENTATION_PLAN.md, TODO.md 생성"
+prompt = """
+현재 프로젝트를 분석해서 다음 4개 문서를 생성해줘:
+
+1. GEMINI.md — 프로젝트 개요, 스택, 컨벤션, Do NOT 규칙
+2. SPEC.md — 주요 모듈별 기술 명세 (입출력, 데이터 구조)
+3. IMPLEMENTATION_PLAN.md — Phase별 구현 계획 및 체크리스트
+4. TODO.md — 향후 2주 일자별 태스크
+
+분석 순서:
+- !{find . -name "README*" | head -3} 로 README 파일 목록 확인
+- README 내용 읽기
+- !{find . -name "*.py" -o -name "*.ts" -o -name "*.js" | grep -v node_modules | grep -v __pycache__ | head -20} 로 주요 파일 목록 파악
+- 디렉토리 구조: !{find . -type d | grep -v node_modules | grep -v .git | grep -v __pycache__ | head -30}
+
+생성 전 프로젝트 분석 결과를 먼저 보고하고 승인을 받아줘.
+"""

@@ -1,0 +1,9 @@
+description = "IMPLEMENTATION_PLAN에서 다음 미완료 태스크를 구현"
+prompt = """
+@IMPLEMENTATION_PLAN.md 와 @SPEC.md 를 읽고:
+1. 가장 먼저 해야 할 미완료 태스크를 찾아줘
+2. 해당 태스크의 SPEC.md 참조 섹션을 먼저 읽어줘
+3. 구현 계획을 먼저 제시하고 승인을 받은 뒤 구현을 시작해줘
+4. 완료 후 IMPLEMENTATION_PLAN.md의 해당 항목에 체크해줘
+5. 테스트 코드가 필요한 경우 함께 작성해줘
+"""
